@@ -618,3 +618,14 @@ dialog::backdrop { background: rgba(10, 12, 18, .45); backdrop-filter: blur(3px)
 .vec-sl label { display: grid; grid-template-columns: 78px minmax(0, 1fr) 28px; align-items: center; gap: 6px; }
 .vec-sl input { width: 100%; accent-color: var(--ai); }
 .vec-sl output { font-family: var(--mono); font-size: .8rem; text-align: right; }
+
+/* ── Geniş ekran: mətn oxunaqlı endə (74ch) qalır, kod / müqayisə / laboratoriya / cədvəl isə bütün enə yayılır ── */
+main:has(> .wrap.layout) > .wrap { max-width: 1640px; }
+.layout .prose { max-width: none; container-type: inline-size; }
+.layout .prose > p, .layout .prose > ul, .layout .prose > ol, .layout .prose > h3, .layout .prose > pre.plain { max-width: 74ch; }
+.layout .prose > .tbl-wrap { width: fit-content; }
+/* PİS / YAXŞI yan-yana yalnız hər sütuna kifayət qədər yer olanda; yoxsa alt-alta */
+@container (max-width: 1120px) { .two.cmp { grid-template-columns: minmax(0, 1fr); } }
+.two.cmp.stack { grid-template-columns: minmax(0, 1fr); }
+/* uzun adlı düymə (məs. "Dərs 3: …") dar ekranda sətrə bölünsün, səhifəni sağa daşırmasın */
+.prose p > .btn { white-space: normal; max-width: 100%; text-align: left; }

@@ -1,8 +1,8 @@
 // Tapşırıqlar: avtomatik yoxlama (nəticə müqayisəsi), mərhələli ipucları, həll, alternativ həllər
-import { $, $$, esc, md, h, progress, saveProgress, toast } from "./core.js?v=5e097506"
-import { editor, grid, renderError, renderResults } from "./cell.js?v=5e097506"
-import { highlight, statements, stripComments } from "./sqlhl.js?v=5e097506"
-import * as DB from "./db.js?v=5e097506"
+import { $, $$, esc, md, h, progress, saveProgress, toast } from "./core.js?v=e9258e93"
+import { editor, grid, renderError, renderResults } from "./cell.js?v=e9258e93"
+import { highlight, statements, stripComments } from "./sqlhl.js?v=e9258e93"
+import * as DB from "./db.js?v=e9258e93"
 
 const TXCTL = /^(BEGIN|START\s+TRANSACTION|COMMIT|END|ROLLBACK|SAVEPOINT|RELEASE)\b/i
 const norm = (v) => {

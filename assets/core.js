@@ -3,16 +3,17 @@ export const $ = (s, r = document) => r.querySelector(s)
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
 
-// Mətn işarələri: `kod`, **qalın**, [mətn](#/yol)
+// Mətn işarələri: `kod`, **qalın**, *kursiv*, [mətn](#/yol)
 export function md(s) {
   const codes = []
   let t = String(s ?? "").replace(/`([^`]+)`/g, (_, c) => (codes.push(c), `\u0000${codes.length - 1}\u0000`))
   t = esc(t)
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|\s)\*(\S(?:[^*]*?\S)?)\*(?=[\s.,;:!?)]|$)/g, "$1<em>$2</em>")
     .replace(/\[([^\]]+)\]\((#[^)\s]+|https?:\/\/[^)\s]+)\)/g, (_, a, u) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${a}</a>`)
   return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[+i])}</code>`)
 }
-export const plain = (s) => String(s ?? "").replace(/`|\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+export const plain = (s) => String(s ?? "").replace(/`|\*\*/g, "").replace(/(^|\s)\*(\S(?:[^*]*?\S)?)\*/g, "$1$2").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
 export function h(html) {
   const t = document.createElement("template")
   t.innerHTML = html.trim()

@@ -1,6 +1,6 @@
 // Təqdimat rejimi: dərsi slaydlara bölür (hər başlıq yeni slayd). Başqasına öyrədərkən ekranda göstərmək üçün.
-import { $, esc, md, h } from "./core.js?v=5e097506"
-import { blockEl } from "./lesson.js?v=5e097506"
+import { $, esc, md, h } from "./core.js?v=e9258e93"
+import { blockEl } from "./lesson.js?v=e9258e93"
 
 export function teach(L) {
   const slides = []

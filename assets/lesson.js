@@ -1,7 +1,7 @@
 // Dərs səhifəsi: başlıq, bölmələr (rail), bloklar, quiz, "yadda saxla", növbəti addımlar
-import { $, $$, esc, md, h, D, progress, saveProgress, lessonStats, toast, stickyScroll } from "./core.js?v=5e097506"
-import { cell } from "./cell.js?v=5e097506"
-import { renderViz } from "./viz.js?v=5e097506"
+import { $, $$, esc, md, h, D, progress, saveProgress, lessonStats, toast, stickyScroll } from "./core.js?v=e9258e93"
+import { cell } from "./cell.js?v=e9258e93"
+import { renderViz } from "./viz.js?v=e9258e93"
 
 const BOX_T = { tip: "Məsləhət", plus: "Əlavə", warn: "Diqqət", fix: "Düzəliş", new: "Yeni", ai: "AI dövründə", anl: "Bənzətmə", info: "Qeyd" }
 
@@ -24,7 +24,9 @@ export function blockEl(b, ctx) {
   if (b.viz) return renderViz(b.viz, b)
   if (b.quiz) return quiz(b.quiz, b.t)
   if (b.cmp) {
-    const el = h(`<div class="two cmp"></div>`)
+    // uzun sətirli kod yan-yana sığmır: belə müqayisələr həmişə alt-alta düzülür
+    const longest = Math.max(0, ...b.cmp.flatMap((c) => String(c.sql ?? c.pre ?? "").split("\n").map((l) => l.length)))
+    const el = h(`<div class="two cmp${longest > 58 ? " stack" : ""}"></div>`)
     b.cmp.forEach((c) => {
       const col = h(`<div class="${c.good ? "good" : c.bad ? "bad" : ""}">${c.lbl ? `<span class="lbl">${esc(c.lbl)}</span>` : ""}</div>`)
       col.append(c.sql !== undefined ? cell(c, { key: ctx.key() }).el : blockEl(c, ctx))
@@ -127,12 +129,12 @@ export function renderLesson(main, L, sub) {
   $$(".part", art).forEach((s) => io.observe(s))
   lay.addEventListener("click", async (e) => {
     if (e.target.closest("[data-reset]")) {
-      const DB = await import("./db.js?v=5e097506")
+      const DB = await import("./db.js?v=e9258e93")
       await DB.reset()
       toast("Baza ilkin vəziyyətə qaytarıldı")
     }
   })
-  $("[data-teach]", head).onclick = async () => (await import("./teach.js?v=5e097506")).teach(L)
+  $("[data-teach]", head).onclick = async () => (await import("./teach.js?v=e9258e93")).teach(L)
   P.last = { id: L.id, t: Date.now() }
   saveProgress()
   if (sub) stickyScroll(sub)
