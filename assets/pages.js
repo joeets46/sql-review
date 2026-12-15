@@ -1,10 +1,10 @@
 // Səhifələr: ana səhifə, konsol, baza, laboratoriya, AI, arayış, şparqalka, "niyə belə?"
-import { $, $$, esc, md, h, D, progress, lessonStats, dueCards, sleep, reduced, toast, stickyScroll } from "./core.js?v=e9258e93"
-import * as DB from "./db.js?v=e9258e93"
-import { cell, editor, renderResults, renderError } from "./cell.js?v=e9258e93"
-import { highlight } from "./sqlhl.js?v=e9258e93"
-import { blockEl, partEl } from "./lesson.js?v=e9258e93"
-import { renderViz, erDiagram } from "./viz.js?v=e9258e93"
+import { $, $$, esc, md, h, D, progress, lessonStats, dueCards, sleep, reduced, toast, stickyScroll } from "./core.js?v=82094455"
+import * as DB from "./db.js?v=82094455"
+import { cell, editor, renderResults, renderError } from "./cell.js?v=82094455"
+import { highlight } from "./sqlhl.js?v=82094455"
+import { blockEl, partEl } from "./lesson.js?v=82094455"
+import { renderViz, erDiagram } from "./viz.js?v=82094455"
 
 const ICO = {
   lab: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg>',
@@ -100,7 +100,7 @@ async function typer(pre, res, ms) {
       const t0 = performance.now()
       const r = await DB.qa(q)
       ms.textContent = `${r.rows.length} sətir · ${(performance.now() - t0).toFixed(1)} ms`
-      res.innerHTML = `<div class="fade-in">${(await import("./cell.js?v=e9258e93")).grid({ fields: r.fields.map((f) => ({ name: f.name, type: f.dataTypeID })), rows: r.rows })}</div>`
+      res.innerHTML = `<div class="fade-in">${(await import("./cell.js?v=82094455")).grid({ fields: r.fields.map((f) => ({ name: f.name, type: f.dataTypeID })), rows: r.rows })}</div>`
     } catch (e) { res.innerHTML = "" }
     await sleep(reduced() ? 6000 : 4200)
   }
@@ -145,7 +145,7 @@ export async function renderConsole(main, q) {
   box.addEventListener("click", async (e) => {
     const a = e.target.closest("[data-a]")?.dataset.a
     if (a === "run") go()
-    if (a === "plan") { const { showPlan } = await import("./cell.js?v=e9258e93"); showPlan(box, ed.value) }
+    if (a === "plan") { const { showPlan } = await import("./cell.js?v=82094455"); showPlan(box, ed.value) }
     if (a === "fmt") ed.value = ed.value.replace(/\b(select|from|where|join|left|right|inner|outer|full|on|group by|order by|having|limit|offset|and|or|not|in|is|null|as|distinct|count|sum|avg|min|max|with|union|all|case|when|then|else|end|insert|into|values|update|set|delete|desc|asc|between|like|ilike|over|partition by)\b/gi, (m) => m.toUpperCase())
     if (a === "reset") { await DB.reset(); toast("Baza ilkin vəziyyətə qaytarıldı"); tree() }
   })
@@ -190,8 +190,8 @@ export function renderBase(main, sub) {
     ;(X.setup?.blocks || []).forEach((b) => el.append(blockEl(b, ctx)))
     el.classList.add("prose")
   } else if (sub === "skript") {
-    el.append(h(`<p class="muted">Müəllimin <code>scripts/</code> qovluğundakı fayllar. Docker konteyneri ilk dəfə başlayanda bunları avtomatik işlədir və bazanı yaradıb data ilə doldurur.</p>`))
-    for (const [name, txt, lang] of [["init-postgres.sql", X.initSql, "PostgreSQL"], ["init-mysql.sql", X.initMysql, "MySQL"], ["docker-compose.yml", X.compose, "Docker Compose"], [".env.example", X.envExample, "mühit dəyişənləri nümunəsi"]]) {
+    el.append(h(`<p class="muted">Müəllimin <code>scripts/</code> qovluğundakı init skriptləri (Docker konteyneri ilk dəfə başlayanda bunları avtomatik işlədir və bazanı yaradıb data ilə doldurur) və kök qovluqdakı <code>docker-compose.yml</code>, <code>.env.example</code>, <code>.gitignore</code> faylları, olduğu kimi.</p>`))
+    for (const [name, txt, lang] of [["init-postgres.sql", X.initSql, "PostgreSQL"], ["init-mysql.sql", X.initMysql, "MySQL"], ["docker-compose.yml", X.compose, "Docker Compose"], [".env.example", X.envExample, "mühit dəyişənləri nümunəsi"], [".gitignore", X.gitignore, "git-ə düşməyəcək fayllar"]]) {
       if (!txt) continue
       const d = h(`<details class="cell" style="margin:10px 0"><summary class="c-head" style="cursor:pointer"><span class="c-title">${name}</span><span class="tag">${lang}</span><span class="small muted">${txt.split("\n").length} sətir</span><button type="button" class="btn sm ghost" data-dl>⇩ Yüklə</button></summary><pre class="code-ro" style="max-height:520px;overflow:auto"></pre></details>`)
       d.addEventListener("toggle", () => { const p = $("pre", d); if (d.open && !p.innerHTML) p.innerHTML = name.endsWith(".sql") ? highlight(txt) : esc(txt) })

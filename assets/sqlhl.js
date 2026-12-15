@@ -1,5 +1,5 @@
 // SQL tokenizer, klauza rəngli vurğulama və yuxarı səviyyəli klauza bölücü (rentgen üçün)
-import { esc } from "./core.js?v=e9258e93"
+import { esc } from "./core.js?v=82094455"
 
 const KW = new Set(
   ("AND OR NOT IN IS NULL AS CASE WHEN THEN ELSE END BETWEEN LIKE ILIKE EXISTS INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE INDEX DROP ALTER ADD COLUMN " +

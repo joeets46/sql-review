@@ -1,7 +1,7 @@
 // Dərs səhifəsi: başlıq, bölmələr (rail), bloklar, quiz, "yadda saxla", növbəti addımlar
-import { $, $$, esc, md, h, D, progress, saveProgress, lessonStats, toast, stickyScroll } from "./core.js?v=e9258e93"
-import { cell } from "./cell.js?v=e9258e93"
-import { renderViz } from "./viz.js?v=e9258e93"
+import { $, $$, esc, md, h, D, progress, saveProgress, lessonStats, toast, stickyScroll } from "./core.js?v=82094455"
+import { cell } from "./cell.js?v=82094455"
+import { renderViz } from "./viz.js?v=82094455"
 
 const BOX_T = { tip: "Məsləhət", plus: "Əlavə", warn: "Diqqət", fix: "Düzəliş", new: "Yeni", ai: "AI dövründə", anl: "Bənzətmə", info: "Qeyd" }
 
@@ -92,7 +92,7 @@ export function renderLesson(main, L, sub) {
     <span class="kicker">Dərs ${L.no} · ${esc(L.level)} · ${esc(L.en)}</span>
     <h1>${esc(L.title)}</h1><p class="lead">${md(L.lead)}</p>
     <ul class="goals" aria-label="Öyrənmə məqsədləri">${L.goals.map((g) => `<li>${md(g)}</li>`).join("")}</ul>
-    <div class="lmeta"><span class="chip">⏱ ~${L.min} dəq</span><span class="chip">${L.parts.length} bölmə</span><span class="chip">${cells} canlı sorğu</span><a class="chip" href="#/${L.id}/tapsiriq">${(L.exercises || []).length} tapşırıq · ${st.solved} həll</a><a class="chip" href="#/tekrar">${(L.cards || []).length} yaddaş kartı</a><button type="button" class="chip" data-teach>▶ Təqdimat rejimi</button></div>
+    <div class="lmeta"><span class="chip">⏱ ~${L.min} dəq</span>${L.pre ? `<span class="chip">Əvvəlcə: ${esc(L.pre)}</span>` : ""}<span class="chip">${L.parts.length} bölmə</span><span class="chip">${cells} canlı sorğu</span><a class="chip" href="#/${L.id}/tapsiriq">${(L.exercises || []).length} tapşırıq · ${st.solved} həll</a><a class="chip" href="#/tekrar">${(L.cards || []).length} yaddaş kartı</a><button type="button" class="chip" data-teach>▶ Təqdimat rejimi</button></div>
   </header>`)
   main.append(head)
   const lay = h(`<div class="wrap layout"><nav class="rail" aria-label="Dərsin bölmələri"><ol></ol><div class="rail-extra"></div></nav><article class="lesson"></article></div>`)
@@ -129,12 +129,12 @@ export function renderLesson(main, L, sub) {
   $$(".part", art).forEach((s) => io.observe(s))
   lay.addEventListener("click", async (e) => {
     if (e.target.closest("[data-reset]")) {
-      const DB = await import("./db.js?v=e9258e93")
+      const DB = await import("./db.js?v=82094455")
       await DB.reset()
       toast("Baza ilkin vəziyyətə qaytarıldı")
     }
   })
-  $("[data-teach]", head).onclick = async () => (await import("./teach.js?v=e9258e93")).teach(L)
+  $("[data-teach]", head).onclick = async () => (await import("./teach.js?v=82094455")).teach(L)
   P.last = { id: L.id, t: Date.now() }
   saveProgress()
   if (sub) stickyScroll(sub)

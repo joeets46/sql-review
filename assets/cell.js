@@ -1,7 +1,7 @@
 // Canlı SQL hüceyrəsi: redaktor (rəngli), işlətmə, nəticə cədvəli, xəta izahı, "əvvəl təxmin et", rentgen, plan
-import { $, esc, md, h, toast, progress, saveProgress } from "./core.js?v=e9258e93"
-import { highlight, splitClauses } from "./sqlhl.js?v=e9258e93"
-import * as DB from "./db.js?v=e9258e93"
+import { $, esc, md, h, toast, progress, saveProgress } from "./core.js?v=82094455"
+import { highlight, splitClauses } from "./sqlhl.js?v=82094455"
+import * as DB from "./db.js?v=82094455"
 
 let uid = 0
 const ICON = {
@@ -228,7 +228,7 @@ export function cell(b, ctx = {}) {
       }
     }
     if (a === "xray") {
-      const { xray } = await import("./xray.js?v=e9258e93")
+      const { xray } = await import("./xray.js?v=82094455")
       xray(el, ed.value)
     }
     if (a === "plan") showPlan(el, ed.value)

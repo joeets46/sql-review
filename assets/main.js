@@ -1,6 +1,6 @@
 // Giriş (parol), bazanın yüklənməsi, marşrutlaşdırma, axtarış, ayarlar
-import { $, $$, esc, md, plain, h, D, setData, applySettings, settings, setSetting, dueCards, onProgress, toast } from "./core.js?v=e9258e93"
-import * as DB from "./db.js?v=e9258e93"
+import { $, $$, esc, md, plain, h, D, setData, applySettings, settings, setSetting, dueCards, onProgress, toast } from "./core.js?v=82094455"
+import * as DB from "./db.js?v=82094455"
 
 applySettings()
 // PostgreSQL-i parol yazılarkən yükləməyə başla
@@ -106,18 +106,18 @@ async function route() {
   const titles = { "": "Canlı SQL", lab: "Laboratoriya", tekrar: "Təkrar", baza: "Baza", ai: "SQL və AI", arayis: "Arayış", konsol: "Konsol", niye: "Niyə belə?" }
   document.title = top ? (D.byId[top] ? `Dərs ${D.byId[top].no}: ${D.byId[top].title}` : titles[top] || "Tapılmadı") + " · Canlı SQL" : "Canlı SQL"
   try {
-    if (!top) (await import("./pages.js?v=e9258e93")).renderHome(main)
+    if (!top) (await import("./pages.js?v=82094455")).renderHome(main)
     else if (D.byId[top]) {
-      if (seg[1] === "tapsiriq") (await import("./exercises.js?v=e9258e93")).renderExercises(main, D.byId[top], seg[2])
-      else (await import("./lesson.js?v=e9258e93")).renderLesson(main, D.byId[top], seg[1])
-    } else if (top === "lab") (await import("./pages.js?v=e9258e93")).renderLab(main, seg[1])
-    else if (top === "tekrar") (await import("./review.js?v=e9258e93")).renderReview(main, seg[1])
-    else if (top === "baza") (await import("./pages.js?v=e9258e93")).renderBase(main, seg[1])
-    else if (top === "konsol") (await import("./pages.js?v=e9258e93")).renderConsole(main, new URLSearchParams(qs || "").get("q"))
-    else if (top === "ai" && D.extra.ai) (await import("./pages.js?v=e9258e93")).renderDoc(main, D.extra.ai, seg[1], "ai")
-    else if (top === "arayis" && seg[1] === "spargalka") (await import("./pages.js?v=e9258e93")).renderSheet(main)
-    else if (top === "arayis" && D.extra.ref) (await import("./pages.js?v=e9258e93")).renderDoc(main, D.extra.ref, seg[1], "arayis")
-    else if (top === "niye" && D.extra.why) (await import("./pages.js?v=e9258e93")).renderDoc(main, D.extra.why, seg[1], "niye")
+      if (seg[1] === "tapsiriq") (await import("./exercises.js?v=82094455")).renderExercises(main, D.byId[top], seg[2])
+      else (await import("./lesson.js?v=82094455")).renderLesson(main, D.byId[top], seg[1])
+    } else if (top === "lab") (await import("./pages.js?v=82094455")).renderLab(main, seg[1])
+    else if (top === "tekrar") (await import("./review.js?v=82094455")).renderReview(main, seg[1])
+    else if (top === "baza") (await import("./pages.js?v=82094455")).renderBase(main, seg[1])
+    else if (top === "konsol") (await import("./pages.js?v=82094455")).renderConsole(main, new URLSearchParams(qs || "").get("q"))
+    else if (top === "ai" && D.extra.ai) (await import("./pages.js?v=82094455")).renderDoc(main, D.extra.ai, seg[1], "ai")
+    else if (top === "arayis" && seg[1] === "spargalka") (await import("./pages.js?v=82094455")).renderSheet(main)
+    else if (top === "arayis" && D.extra.ref) (await import("./pages.js?v=82094455")).renderDoc(main, D.extra.ref, seg[1], "arayis")
+    else if (top === "niye" && D.extra.why) (await import("./pages.js?v=82094455")).renderDoc(main, D.extra.why, seg[1], "niye")
     else main.innerHTML = `<div class="wrap page-h"><h1>404</h1><p>Bu səhifə yoxdur. <a href="#/">Ana səhifəyə qayıt</a></p></div>`
   } catch (e) {
     console.error(e)
@@ -156,7 +156,7 @@ function chrome() {
     if (e.key === "/") { e.preventDefault(); openSearch() }
     if (e.key.toLowerCase() === "t") {
       const L = D.byId[(location.hash.match(/^#\/(l\d)/) || [])[1]]
-      if (L && !document.querySelector(".teach")) import("./teach.js?v=e9258e93").then((m) => m.teach(L))
+      if (L && !document.querySelector(".teach")) import("./teach.js?v=82094455").then((m) => m.teach(L))
     }
   })
 }

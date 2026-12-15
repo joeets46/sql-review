@@ -1,10 +1,10 @@
 // Sorğu rentgeni: SELECT-i məntiqi icra sırası ilə addım-addım göstərir
 // FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT
 // CTE-li sorğularda hər CTE ayrıca addımdır.
-import { $, $$, esc, md, h, sleep, reduced } from "./core.js?v=e9258e93"
-import { splitClauses, splitList, selItem, highlight, tokenize, stripComments } from "./sqlhl.js?v=e9258e93"
-import * as DB from "./db.js?v=e9258e93"
-import { grid, renderError } from "./cell.js?v=e9258e93"
+import { $, $$, esc, md, h, sleep, reduced } from "./core.js?v=82094455"
+import { splitClauses, splitList, selItem, highlight, tokenize, stripComments } from "./sqlhl.js?v=82094455"
+import * as DB from "./db.js?v=82094455"
+import { grid, renderError } from "./cell.js?v=82094455"
 
 const AGG = /\b(COUNT|SUM|AVG|MIN|MAX|STRING_AGG|ARRAY_AGG|JSON_AGG|JSONB_AGG|BOOL_AND|BOOL_OR|EVERY)\s*\(/i
 const stripWin = (s) => {
