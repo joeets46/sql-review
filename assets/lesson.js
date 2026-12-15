@@ -1,7 +1,7 @@
 // Dərs səhifəsi: başlıq, bölmələr (rail), bloklar, quiz, "yadda saxla", növbəti addımlar
-import { $, $$, esc, md, h, D, progress, saveProgress, lessonStats, toast, stickyScroll } from "./core.js?v=82094455"
-import { cell } from "./cell.js?v=82094455"
-import { renderViz } from "./viz.js?v=82094455"
+import { $, $$, esc, md, h, D, progress, saveProgress, lessonStats, toast, stickyScroll } from "./core.js?v=af922c09"
+import { cell } from "./cell.js?v=af922c09"
+import { renderViz } from "./viz.js?v=af922c09"
 
 const BOX_T = { tip: "Məsləhət", plus: "Əlavə", warn: "Diqqət", fix: "Düzəliş", new: "Yeni", ai: "AI dövründə", anl: "Bənzətmə", info: "Qeyd" }
 
@@ -129,12 +129,12 @@ export function renderLesson(main, L, sub) {
   $$(".part", art).forEach((s) => io.observe(s))
   lay.addEventListener("click", async (e) => {
     if (e.target.closest("[data-reset]")) {
-      const DB = await import("./db.js?v=82094455")
+      const DB = await import("./db.js?v=af922c09")
       await DB.reset()
       toast("Baza ilkin vəziyyətə qaytarıldı")
     }
   })
-  $("[data-teach]", head).onclick = async () => (await import("./teach.js?v=82094455")).teach(L)
+  $("[data-teach]", head).onclick = async () => { const T = await import("./teach.js?v=af922c09"); T.teach(L, { start: T.visiblePart() }) }
   P.last = { id: L.id, t: Date.now() }
   saveProgress()
   if (sub) stickyScroll(sub)

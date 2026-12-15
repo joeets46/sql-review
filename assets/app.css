@@ -629,3 +629,34 @@ main:has(> .wrap.layout) > .wrap { max-width: 1640px; }
 .two.cmp.stack { grid-template-columns: minmax(0, 1fr); }
 /* uzun adlı düymə (məs. "Dərs 3: …") dar ekranda sətrə bölünsün, səhifəni sağa daşırmasın */
 .prose p > .btn { white-space: normal; max-width: 100%; text-align: left; }
+
+/* ── Təqdimat rejimi: yuxarı paneldəki düymə və slayd başlığı ── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.teach-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line2); background: var(--card); font-weight: 700; font-size: .86rem; cursor: pointer; white-space: nowrap; }
+.teach-btn:hover { background: var(--bg2); border-color: var(--ink3); }
+.teach-btn svg { width: 19px; height: 19px; }
+.teach-btn[hidden] { display: none; }
+@media (max-width: 1100px) { .teach-btn .lbl { display: none } .teach-btn { padding: 5px 9px } }
+.teach-top { flex-wrap: nowrap; }
+.teach-name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; }
+.teach-pos { margin-right: auto; white-space: nowrap; }
+.teach-sec { font: inherit; font-size: .9rem; font-weight: 700; padding: 5px 10px; border-radius: 10px; border: 1.5px solid var(--line2); background: var(--card); max-width: min(46ch, 60vw); min-width: 8em; flex: 0 1 auto; cursor: pointer; }
+.teach-keys { white-space: nowrap; }
+@media (max-width: 1000px) { .teach-keys { display: none; } }
+.teach-keys kbd { font-size: .74rem; }
+.teach-kick { font-family: var(--mono); color: var(--lc); font-weight: 700; }
+.teach-big { font-size: clamp(2.4rem, 6vw, 5rem) !important; }
+.teach-lead { font-size: 1.35rem; max-width: 46ch; }
+.teach-bot .btn:disabled { opacity: .4; cursor: default; }
+@media (max-width: 720px) {
+  .teach-keys, .teach-name { display: none; }
+  .teach-sec { flex: 1; max-width: none; }
+  .teach-stage { padding: 18px 14px; place-items: start center; }
+  .teach-slide { font-size: 1.05rem; }
+  .teach-slide h2 { font-size: 1.6rem; }
+}
+/* slayd heç vaxt ekrandan enli olmasın: enli cədvəl/kod öz içində sürüşür */
+.teach { grid-template-columns: minmax(0, 1fr); }
+.teach-stage { grid-template-columns: minmax(0, 1fr); }
+.teach-slide { min-width: 0; max-width: 100%; justify-self: center; }
+.teach-top, .teach-bot { min-width: 0; }

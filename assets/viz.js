@@ -1,9 +1,9 @@
 // İnteraktiv vizuallar (Dərs 1 + ümumi). Hamısı brauzerdəki əsl bazadan canlı data oxuyur.
 // Mətn məzmunu (izahlar) şifrəli bloklardan gəlir (b.items, b.cap…), burada yalnız interfeys var.
-import { $, $$, esc, md, h, sleep, reduced, toast } from "./core.js?v=82094455"
-import * as DB from "./db.js?v=82094455"
-import { highlight } from "./sqlhl.js?v=82094455"
-import { grid, renderError, fmt } from "./cell.js?v=82094455"
+import { $, $$, esc, md, h, sleep, reduced, toast } from "./core.js?v=af922c09"
+import * as DB from "./db.js?v=af922c09"
+import { highlight } from "./sqlhl.js?v=af922c09"
+import { grid, renderError, fmt } from "./cell.js?v=af922c09"
 
 const REG = {}
 export function renderViz(name, b = {}) {
@@ -15,7 +15,7 @@ export function renderViz(name, b = {}) {
       .then(() => f(body, b, el))
       .catch((e) => (body.innerHTML = renderError(e)))
   } else {
-    import("./labs.js?v=82094455").then((m) => {
+    import("./labs.js?v=af922c09").then((m) => {
       if (m.LABS[name]) DB.ready().then(() => m.LABS[name](body, b, el)).catch((e) => (body.innerHTML = renderError(e)))
       else body.textContent = "Vizual tapılmadı: " + name
     })

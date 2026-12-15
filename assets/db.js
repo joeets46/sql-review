@@ -1,6 +1,6 @@
 // Brauzerdəki PostgreSQL (PGlite): yükləmə, sorğu, sıfırlama, psql əmrləri, xəta tərcüməçisi, meta cədvəllər
-import { D, progress, onProgress } from "./core.js?v=82094455"
-import { statements, stripComments } from "./sqlhl.js?v=82094455"
+import { D, progress, onProgress } from "./core.js?v=af922c09"
+import { statements, stripComments } from "./sqlhl.js?v=af922c09"
 
 let mod = null
 let db = null

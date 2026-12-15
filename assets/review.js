@@ -1,8 +1,8 @@
 // Təkrar: aralı təkrar kartları (SRS), "səhvi tap", qarışıq məşq, statistika
-import { $, $$, esc, md, h, D, progress, saveProgress, dueCards, newCards, gradeCard, nextIvl, ivlLabel, settings, toast, lessonStats } from "./core.js?v=82094455"
-import { cell } from "./cell.js?v=82094455"
-import { exercise } from "./exercises.js?v=82094455"
-import { isWrite } from "./db.js?v=82094455"
+import { $, $$, esc, md, h, D, progress, saveProgress, dueCards, newCards, gradeCard, nextIvl, ivlLabel, settings, toast, lessonStats } from "./core.js?v=af922c09"
+import { cell } from "./cell.js?v=af922c09"
+import { exercise } from "./exercises.js?v=af922c09"
+import { isWrite } from "./db.js?v=af922c09"
 
 export function renderReview(main, sub) {
   main.innerHTML = ""
@@ -141,11 +141,11 @@ LIMIT 10;`, t: "menim.kartlar" }, {}).el)
     a.click()
   }
   $("[data-imp]", el).onchange = async (e) => {
-    try { const { importProgress } = await import("./core.js?v=82094455"); importProgress(JSON.parse(await e.target.files[0].text())); toast("Bərpa olundu"); stats(el) } catch { toast("Fayl oxunmadı") }
+    try { const { importProgress } = await import("./core.js?v=af922c09"); importProgress(JSON.parse(await e.target.files[0].text())); toast("Bərpa olundu"); stats(el) } catch { toast("Fayl oxunmadı") }
   }
   $("[data-wipe]", el).onclick = async () => {
     if (!confirm("Bütün irəliləyiş (oxunan bölmələr, həllər, kartlar) silinsin? Bu geri qaytarılmır.")) return
-    const { resetProgress } = await import("./core.js?v=82094455")
+    const { resetProgress } = await import("./core.js?v=af922c09")
     resetProgress()
     stats(el)
   }

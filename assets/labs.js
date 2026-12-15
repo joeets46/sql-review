@@ -1,9 +1,9 @@
 // Laboratoriyalar (Dərs 2 və 3). Hamısı brauzerdəki əsl PostgreSQL-də canlı sorğu işlədir.
 // Mətnlər qısa interfeys yazılarıdır; dərs izahları şifrəli məzmundadır.
-import { $, $$, esc, md, h, sleep, reduced } from "./core.js?v=82094455"
-import * as DB from "./db.js?v=82094455"
-import { highlight } from "./sqlhl.js?v=82094455"
-import { grid, renderError, fmt } from "./cell.js?v=82094455"
+import { $, $$, esc, md, h, sleep, reduced } from "./core.js?v=af922c09"
+import * as DB from "./db.js?v=af922c09"
+import { highlight } from "./sqlhl.js?v=af922c09"
+import { grid, renderError, fmt } from "./cell.js?v=af922c09"
 
 export const LABS = {}
 
